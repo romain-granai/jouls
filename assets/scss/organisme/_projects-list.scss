@@ -1,0 +1,312 @@
+.projects-list {
+    margin-right: -$gutter/2;
+    margin-left: -$gutter/2;
+}
+
+.list-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    width: 100%;
+    @include clean-list;
+    transition: all .5s ease-in-out;
+
+    &:after {
+        content: '';
+        flex: auto;
+    }
+}
+
+.list-grid--hidden {
+    opacity: 0;
+    transition: all 0s ease-in-out;
+}
+
+.list-grid--list {
+    flex-direction: column;
+
+    > * {
+        width: 100%;
+    }
+}
+
+.list-grid--2 {
+    
+}
+
+.list-grid--3 {
+
+}
+
+.list-grid--4 {
+
+}
+
+$full-size: 100%;
+// $half-size: calc(50% - #{$gutter / 2});
+// $third-size: calc((100% / 3) - #{$gutter*2/3});
+// $quarter-size: calc((100% / 4) - #{$gutter*3/4});
+
+$half-size: 50%;
+$third-size: calc(100% / 3);
+$quarter-size: 25%;
+
+@mixin full-size {
+    width: $full-size;
+    max-width: $full-size;
+    flex-basis: $full-size;
+    //padding-top: $full-size;
+}
+
+@mixin half-size {
+    width: $half-size;
+    max-width: $half-size;
+    flex-basis: $half-size;
+    //padding-top: $half-size;
+}
+
+@mixin third-size {
+    width: $third-size;
+    max-width: $third-size;
+    flex-basis: $third-size;
+    //padding-top: $third-size;
+}
+
+@mixin quarter-size {
+    width: $quarter-size;
+    max-width: $quarter-size;
+    flex-basis: $quarter-size;
+    //padding-top: $quarter-size;
+}
+
+.list-grid__item {
+    background-color: $white;
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-bottom: $gutter;
+    //margin-right: $gutter;
+    padding-left: $gutter/2;
+    padding-right: $gutter/2;
+    transition: all .5s cubic-bezier(0.5, 0.5, 0, 1);
+
+    &--sold-out {
+        opacity: .5;
+        .item__img {
+            filter: grayscale(100%);
+        }
+    }
+
+
+
+    @media screen and (max-width: $sm){
+        margin-bottom: $gutter--small;
+        margin-right: $gutter--small;
+    }
+
+    > div {
+        width: 100%;
+        padding-top: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    &.loaded {
+        > div {
+            background-color: $light-grey;
+        }
+    }
+
+    // 2 items in a row
+
+    .list-grid--2 & {
+        @include half-size();
+
+        // &:nth-child(2n){
+        //     margin-right: 0;
+        // }
+
+        @media screen and (max-width: $sm) {
+            @include full-size();
+        }
+    }
+
+    // 3 items in a row
+
+    .list-grid--3 & {
+        @include third-size();
+
+        &:nth-child(3n){
+            margin-right: 0;
+        }
+
+        @media screen and (max-width: $lg) {
+            @include half-size();
+
+            // &:nth-child(2n){
+            //     margin-right: 0;
+            // }
+
+            // &:nth-child(3n){
+            //     margin-right: $gutter;
+            // }
+        }
+
+        @media screen and (max-width: $sm) {
+            @include full-size();
+        }
+
+        
+    }
+
+    // 4 items in a row
+
+    .list-grid--4 & {
+        @include quarter-size();
+
+        &:nth-child(4n){
+            margin-right: 0;
+        }
+
+        @media screen and (max-width: $xl) {
+            @include third-size();
+    
+            // &:nth-child(3n){
+            //     margin-right: 0;
+            // }
+            
+            // &:nth-child(4n){
+            //     margin-right: $gutter;
+            // }
+        }
+
+        @media screen and (max-width: $lg) {
+            @include half-size();
+
+            // &:nth-child(2n){
+            //     margin-right: 0;
+            // }
+
+            // &:nth-child(3n){
+            //     margin-right: $gutter;
+            // }
+
+            // &:nth-child(6n){
+            //     margin-right: 0;
+            // }
+        }
+
+        @media screen and (max-width: $sm) {
+            @include full-size();
+        }
+    }
+
+    // 2 items then 3 items in a row
+
+    .list-grid--2-3 & {
+
+        &:nth-child(-n+2) {
+            @include half-size();   
+        }
+    }
+
+    .list-grid--2-4 & {
+
+    }
+
+}
+
+.item__img {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.5) translate3d(0, 0, 1px);
+    transition: all 1s cubic-bezier(0.5, 0.5, 0, 1);
+    transition-delay: .3s;
+    //background-image: none!important;
+
+    .loaded & {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 1px);
+        transition-delay: 0s;
+    }
+
+    .list-grid__item--hidden & {
+        opacity: 0;
+        transform: scale(.9) translate3d(0, 0, 1px);
+        transition: all 1s cubic-bezier(0.65, 0.05, 0.36, 1);
+        transition-delay: 0s;
+    }
+
+    img {
+        display: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        object-fit: cover;
+        object-position: center;
+    }
+}
+
+.item__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    
+    .item__title {
+        display: none;
+    }
+}
+
+.title-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.title-list__item {
+    font-family: 'pangrambold';
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -40%, 0)  scale(.9);
+    opacity: 0;
+    visibility: hidden;
+    text-align: center;
+    width: 85%;
+    font-size: 8.5vw;
+    transition: all .25s cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.title-list__item--active {
+    transform: translate3d(-50%, -50%, 0) rotate(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    transition: all .5s cubic-bezier(0.65, 0.05, 0.36, 1) .25s;
+}
+
+.title-list__item--transition {
+    transform: translate3d(-50%, -50%, 0) rotate(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+    color: $white;
+    transition: color .5s cubic-bezier(0.65, 0.05, 0.36, 1);
+}

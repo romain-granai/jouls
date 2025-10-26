@@ -1,0 +1,108 @@
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.scroll-to {
+    position: absolute;
+    bottom: 15vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    width: 50px;
+
+    svg {
+        opacity: .5;
+        width: 100%;
+        transition: all .25s ease-in-out;
+    }
+
+    &:hover {
+        svg {
+            opacity: 1;
+        }
+    }
+
+    path {
+        stroke: $green;
+    }
+
+    img {
+        width: 5px;
+    }
+}
+
+.scroll-to__ball {
+    animation: scroll 2s ease-out infinite;
+    fill: $green;
+}
+
+@keyframes scroll {
+    0% {transform: translate3d(0, 0, 0); opacity: 1;}
+    80% {transform: translate3d(0, 100px, 0); opacity: 0;}
+    90% {transform: translate3d(0, 0, 0); opacity: 0;}
+    100% {transform: translate3d(0, 0, 0); opacity: 1;}
+}
+
+.link-more-wrap {
+    overflow: hidden;
+    width: 100%;
+}
+
+.link-more-wrap--center {
+    text-align: center;
+}
+
+.link-more {
+    position: relative;
+    display: inline-block;
+    //overflow: hidden;
+
+    span {
+        position: relative;
+        display: inline-block;
+        transition: all .25s ease-in-out;
+    }
+}
+
+.link-more__discover {
+    position: relative;
+    display: inline-block;
+    perspective: 100px;
+
+    span {
+        transform-origin: center right;
+        transform: scale(1) rotateX(0deg);
+        transition: all .25s ease-in-out;
+    }
+
+    &:after {
+        content: attr(data-hover);
+        display: inline-block;
+        position: absolute;
+        right: 0;
+        top: 100%;
+        width: 500px;
+        text-align: right;
+        white-space: nowrap;
+        opacity: 0;
+        transform-origin: center right;
+        transform: scale(.85) rotateX(-35deg);
+        transition: all .25s ease-in-out;
+    }
+
+    .link-more:hover & {
+        transform: translateY(-100%);
+
+        span {
+            opacity: 0;
+            transform: scale(.85) rotateX(35deg);
+        }
+
+        &:after {
+            opacity: 1;
+            transform: scale(1) rotateX(0deg);
+        }
+        
+    }
+}

@@ -1,0 +1,34 @@
+@import "base/normalize.scss";
+@import "base/variables.scss";
+@import "base/grid.scss";
+@import "base/typography.scss";
+@import "base/mixins.scss";
+@import "base/helper.scss";
+@import "base/flickity.scss";
+
+@import "atom/links.scss";
+@import "atom/button.scss";
+@import "atom/curtain.scss";
+
+@import "molecule/project-gallery.scss";
+@import "molecule/grid-switch.scss";
+
+@import "organisme/top-bar.scss";
+@import "organisme/nav.scss";
+@import "organisme/filters.scss";
+@import "organisme/projects-list.scss";
+@import "organisme/single-news.scss";
+
+@import "template/header.scss";
+@import "template/section.scss";
+
+
+
+
+
+
+
+body {
+    color: $green;
+}
+

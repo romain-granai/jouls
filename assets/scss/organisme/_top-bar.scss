@@ -1,0 +1,64 @@
+.top-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 1000;
+	padding: $gutter;
+	display: flex;
+	justify-content: space-between;
+	transition: all .5s ease-in-out;
+}
+
+.top-bar--scrolled {
+/* 	padding: 20px 40px;
+	background-color: white; */
+	background-color: white;
+	padding: $gutter/2 $gutter;
+	//transform: translateY(-100%);
+	//border-bottom: 1px solid #003944;
+	//align-items: center;
+}
+
+.top-bar--scrolled .logo__svg {
+	width: 80px;
+}
+
+/* .top-bar--scrolled .atelier-letter {
+	opacity: 0!important;
+} */
+
+.burger {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 30px;
+	height: 20px;
+	border: none;
+	background: transparent;
+	padding: 0;
+	cursor: pointer;
+	transition: all .5s ease-in-out;
+}
+
+.burger:focus {
+	outline: none;
+}
+
+.top-bar--scrolled .burger {
+	margin-top: 20px;
+}
+
+.burger__bar {
+	display: block;
+	width: 30px;
+	height: 2px;
+	background-color: #003944;
+	border-radius: 50px;
+}
+
+.logo__svg,
+.main-nav__logo {
+	width: 120px;
+	transition: all .5s ease-in-out;
+}

@@ -1,0 +1,38 @@
+// Breakpoint
+
+$sm : 576px;
+$md: 768px;
+$lg: 992px;
+// $xl: 1200px;
+$xl: 1350px;
+$xxl: 1500px;
+
+// Couleurs
+
+$black: black;
+$white: white;
+$green: #003944;
+$light-grey: #ecebf0;
+
+$primary: $green;
+
+// Typography
+
+$gutter: 40px;
+$gutter--small: $gutter/2;
+$gutter--big: ($gutter/2) * 3;
+
+$f-size-big: 86px;
+$f-size-medium: 48px;
+$f-size-copy: 18px;
+$f-size-small: 14px;
+
+$f-size-big--tablet: ($f-size-big/4) * 3;
+$f-size-medium--tablet: ($f-size-medium/4) * 3;
+
+$f-size-big--phone: ($f-size-big--tablet/4) * 3;
+$f-size-medium--phone: ($f-size-medium--tablet/4) * 3;
+
+$gap: $gutter;
+$gap-small: $gutter / 2;
+$gap-big: $gutter * 2;

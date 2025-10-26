@@ -1,0 +1,11 @@
+.padding-gutter {
+    padding: 0 $gutter;
+
+    @media screen and (max-width: $sm){
+        padding: 0 $gutter--small;
+    }
+}
+
+.no-transition {
+    transition: none!important;
+}

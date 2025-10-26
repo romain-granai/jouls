@@ -1,0 +1,15 @@
+.project-gallery {
+  width: 100%;
+  padding-top: 50vw;
+  background-color: red;
+  -webkit-transform-origin: top center;
+  -ms-transform-origin: top center;
+  transform-origin: top center;
+  -webkit-transform: translate3d(0, 0, 0) scale(0.95);
+  transform: translate3d(0, 0, 0) scale(0.95);
+  -webkit-transition: all 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+  -o-transition: all 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: all 0.75s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  .project-gallery--in-view {
+    -webkit-transform: translate3d(0, -10vh, 0) scale(1);
+    transform: translate3d(0, -10vh, 0) scale(1); }

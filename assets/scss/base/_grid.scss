@@ -1,0 +1,168 @@
+$grid-gutter: 40px;
+
+// $container-width: 1120px;
+$container-width: 1320px;
+
+$col-1-width: 100% / 8;
+$col-2-width: 100% / 4;
+$col-third-width: 100% / 3;
+$col-3-width: (100% / 8) * 3;
+$col-4-width: 100% / 2;
+$col-5-width: (100% / 8) * 5;
+$col-6-width: (100% / 8) * 6;
+$col-7-width: (100% / 8) * 7;
+$col-8-width: 100%;
+
+.container {
+    padding-right: $grid-gutter / 2;
+    padding-left: $grid-gutter / 2;
+    margin-right: auto;
+    margin-left: auto;
+    width: $container-width;
+
+    @media screen and (max-width: $xl){
+        // width: 970px;
+        width: 100%;
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+
+    @media screen and (max-width: $lg){
+        // width: 750px;
+        width: auto;
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    @media screen and (max-width: $md){
+        width: auto;
+        padding-left: 20px;
+		padding-right: 20px;
+    }
+}
+
+.row {
+    margin-right: $grid-gutter / -2;
+    margin-left: $grid-gutter / -2;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.row--center {
+    justify-content: center;
+}
+
+@mixin row {
+    margin-right: $grid-gutter / -2;
+    margin-left: $grid-gutter / -2;
+    display: flex;
+}
+
+@mixin col {
+    position: relative;
+    min-height: 1px;
+    padding-right: $grid-gutter / 2;
+    padding-left: $grid-gutter / 2;
+}
+
+@mixin col-1 {
+    flex: 0 0 $col-1-width;
+    width: $col-1-width;
+    max-width: $col-1-width;
+}
+
+@mixin col-2 {
+    flex: 0 0 $col-2-width;
+    width: $col-2-width;
+    max-width: $col-2-width;
+}
+
+@mixin col-3 {
+    flex: 0 0 $col-3-width;
+    width: $col-3-width;
+    max-width: $col-3-width;
+}
+
+@mixin col-third {
+    flex: 0 0 $col-third-width;
+    width: $col-third-width;
+    max-width: $col-third-width;
+}
+
+@mixin col-4 {
+    flex: 0 0 $col-4-width;
+    width: $col-4-width;
+    max-width: $col-4-width;
+}
+
+@mixin col-5 {
+    flex: 0 0 $col-5-width;
+    width: $col-5-width;
+    max-width: $col-5-width;
+}
+
+@mixin col-6 {
+    flex: 0 0 $col-6-width;
+    width: $col-6-width;
+    max-width: $col-6-width;
+}
+
+@mixin col-7 {
+    flex: 0 0 $col-7-width;
+    width: $col-7-width;
+    max-width: $col-7-width;
+}
+
+@mixin col-8 {
+    flex: 0 0 $col-8-width;
+    width: $col-8-width;
+    max-width: $col-8-width;
+}
+
+.col {
+    @include col;
+}
+
+.col-1 {
+    @include col-1;
+}
+
+.col-2 {
+    @include col-2;
+}
+
+.col-3 {
+    @include col-3;
+}
+
+.col-third {
+    @include col-third;
+}
+
+.col-4,
+.col-half {
+    @include col-4;
+}
+
+.col-5 {
+    @include col-5;
+}
+
+.col-6 {
+    @include col-6;
+}
+
+.col-7 {
+    @include col-7;
+}
+
+.col-8 {
+    @include col-8;
+}
+
+.col-sm-full {
+    
+    @media screen and (max-width: $md){
+        @include col-8;
+    }
+}

@@ -1,0 +1,40 @@
+.grid-switch {
+    display: flex;
+    align-items: center;
+}
+
+.grid-switch__button {
+    width: 20px;
+    height: 20px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: none;
+    margin: 0 0 0 6px;
+    padding: 0;
+    color: transparent;
+    opacity: .2;
+    transition: all .25s ease-in-out;
+
+    &--active,
+    &:hover,
+    &:focus {
+        opacity: .4;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &[data-grid="4"]{
+        background-image: url(../img/icon-grid-4.svg);
+    }
+
+    &[data-grid="3"]{
+        background-image: url(../img/icon-grid-3.svg);
+    }
+
+    &[data-grid="2"]{
+        background-image: url(../img/icon-grid-2.svg);
+    }
+}

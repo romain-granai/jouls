@@ -1,0 +1,12 @@
+//@prepros-append jquery.js
+//@prepros-append mixitup.js
+//@prepros-append mixitup-multifilter.js
+//@prepros-append gsap.js
+//@prepros-append ScrollToPlugin.js
+//@prepros-append flickity.js
+//@prepros-append tornis.js
+//@prepros-append splitting.min.js
+//@prepros-append barba.js
+//@prepros-append barba-prefetch.js
+//@prepros-append page-transition.js
+//@prepros-append atelierjouls.js

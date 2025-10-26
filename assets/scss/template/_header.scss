@@ -1,0 +1,168 @@
+.header {
+    width: 100%;
+    position: relative;
+}
+
+.header--home,
+.header--project {
+    height: 100vh;
+}
+
+.header--project {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 8.5vw;
+    perspective: 500px;
+    //transform-origin: bottom center;
+
+    h1 {
+        font-size: inherit;
+        margin: 0;
+        width: 85%;
+    }
+}
+
+.header__back,
+.header__front {
+    position: absolute;
+    top: 0;
+    height: 100%;
+}
+
+.header__back {
+    padding: $gutter;
+    left: 0;
+    width: 100%;
+    
+    .header--home & {
+        &:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            //background-color: blue;
+            background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, rgba(250,250,250,1) 100%);
+            z-index: -1;
+        }
+    }
+
+    .main-title {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 80%;
+        padding: 0 40px;
+        font-size: 60px;
+        text-align: left;
+    }
+}
+
+.header__front {
+    width: 100vh;
+    right: 0;
+}
+
+.header__gallery {
+	width: 100vh;
+	height: 100vh;
+	position: absolute;
+	top: 0;
+	right: 0;
+	background-color: $light-grey;
+	// background-image: url(https://instagram.fmex3-1.fna.fbcdn.net/v/t51.2885-15/e35/79471153_165925427945776_7615849005746886424_n.jpg?_nc_ht=instagram.fmex3-1.fna.fbcdn.net&_nc_cat=104&_nc_ohc=hyP7nN1Ow3oAX9K3qbr&oh=81a1b7b61bdaaf6e12a50e1014a39d48&oe=5E7BA459);
+	background-size: cover;
+	background-position: center;
+	clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
+}
+
+.header__gallery img {
+	display: none;
+}
+
+.header__carousel {
+	width: 100%;
+	height: 100%;
+}
+
+.carousel-cell {
+	width: 100%;
+	height: 100%;
+	background-size: cover;
+	background-position: center;
+}
+
+.header__carousel__title {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    bottom: $gutter;
+    left: $gutter;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .5s ease-in-out;
+
+    .is-selected & {
+        opacity: 1;
+        transform: translateY(0px);
+        transition: all .5s ease-in-out .5s;
+    }
+}
+
+.header__prev-next {
+    position: absolute;
+    bottom: 10px;
+    right: $gutter;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .5s ease-in-out;
+
+    button {
+        margin: 0;
+        padding: 0;
+        border: none;
+        cursor: pointer;
+        width: 50px;
+        height: 50px;
+        background-color: transparent;
+        background-repeat: no-repeat;
+        background-size: 100%;
+        background-position: center center;
+        opacity: .5;
+        transition: all .5s ease-in-out;
+
+        &:hover,
+        &:focus {
+            opacity: 1;
+            outline: none;
+        }
+
+    }
+
+    .next {
+        background-image: url('../img/arrow-green-east.svg');
+    }
+
+    .prev {
+        background-image: url('../img/arrow-green-west.svg');
+        margin-right: 10px;
+    }
+
+}
+
+.header__gallery:hover .header__prev-next {
+    opacity: 1;
+    transform: translateY(0px);
+    transition: all .5s ease-in-out .2s;
+}
+
+// Project Header
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

@@ -1,0 +1,31 @@
+.projects-filters {
+    margin-right: -20px;
+    margin-left: -20px;
+    padding-top: $gutter*2;
+    padding-bottom: $gutter*2;
+    
+    > div {
+        display: none;
+
+        &.open {
+            display: flex;
+        }
+
+        > div {
+            flex: 0 0 25%;
+            width: 25%;
+            max-width: 25%;
+            padding-left: $gutter/2;
+            padding-right: $gutter/2;
+        }
+    }
+}
+
+.filter__list {
+    display: flex;
+    flex-direction: column;
+}
+
+.open-filter {
+    margin-left: $gutter/2;
+}
