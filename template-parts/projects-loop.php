@@ -10,7 +10,7 @@
             </div>
         </div>
         <div class="projects-filters">
-            <!-- <button class="open-filter" title="Filtrer les projets">Filtrer les projets</button> -->
+            <button class="open-filter" title="Filtrer les projets">Filtrer les projets</button>
             <div class="filters-container">
                 <div>
                     <div class="filter filter--materiaux" data-filter-group>
@@ -56,7 +56,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="controls">
+                    <div class="filter filter--ordre">
                         <button class="open-single-filter is-closed">Ordre</button>
                         <div>
                             <div class="filter__list">
@@ -80,24 +80,25 @@
                                     <input type="radio" id="year-desc" name="order" value="year-desc" data-sort="year:desc">
                                     <label for="year-desc">Annee DESC</label>
                                 </div>
-                                <div class="filter__list__item">
+                                <!-- <div class="filter__list__item">
                                     <input type="radio" id="dispo-desc" name="order" value="dispo-desc" data-sort="dispo:asc">
                                     <label for="dispo-desc">Disponible</label>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="controls">
+                    <div class="filter filter--disponibilite" data-filter-group>
                         <button class="open-single-filter is-closed">Disponible</button>
                         <div>
                             <div class="filter__list">
                                 <div class="filter__list__item">
-                                    <input type="checkbox" id="dispo" name="dispo">
-                                    <label for="dispo">Disponible</label>
+                                    <!-- <input type="radio" id="dispo-desc" name="dispo" value="dispo-desc" data-sort="dispo:asc"> -->
+                                    <input type="checkbox" id="available" name="available" value=".available">
+                                    <label for="available">Disponible</label>
                                 </div>
                             </div>
                         </div>
-                    </div> -->
+                    </div>
                 </div>
             </div>
         </div>
@@ -135,7 +136,7 @@
                     <?php foreach( $categories as $cat ) {
                         echo strtolower($cat->name) . ' ';
                     } ?>
-                    " 
+                    "
                     data-dispo="<?php echo $dispo; ?>" data-price="<?php echo $price; ?>" data-year="<?php echo $year; ?>" 
                     data-order-dispo="<?php echo $orderDispo; ?>" 
                     data-index="<?php echo $projects_query->current_post; ?>">
@@ -144,7 +145,7 @@
                         <div class="item__img" style="background-image: url(<?php echo esc_url($imageSmaller); ?>);">
                             <img src="<?php echo esc_url($imageSmaller); ?>" alt="<?php echo $imageAlt; ?>">
                         </div>
-                        <?php if( get_field('affiche_prix')['value'] == 'o' ) : ?>
+                        <?php if( get_field('affiche_prix') ) : ?>
                             <div class="item__price"><?php echo $price; ?> €</div>
                         <?php endif; ?>
                     </div>

@@ -4,6 +4,7 @@
 }
 
 .grid-switch__button {
+    position: relative;
     width: 20px;
     height: 20px;
     background-size: cover;
@@ -16,10 +17,22 @@
     opacity: .2;
     transition: all .25s ease-in-out;
 
+    &:after {
+        content: "";
+        display: block;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        background: $green;
+        mix-blend-mode: lighten;
+    }
+
     &--active,
     &:hover,
     &:focus {
-        opacity: .4;
+        opacity: .6;
     }
 
     &:focus {

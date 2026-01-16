@@ -5,6 +5,7 @@
 @import "base/mixins.scss";
 @import "base/helper.scss";
 @import "base/flickity.scss";
+@import "base/_swiper.scss";
 
 @import "atom/links.scss";
 @import "atom/button.scss";
@@ -12,12 +13,14 @@
 
 @import "molecule/project-gallery.scss";
 @import "molecule/grid-switch.scss";
+@import "molecule/component.scss";
 
 @import "organisme/top-bar.scss";
 @import "organisme/nav.scss";
 @import "organisme/filters.scss";
 @import "organisme/projects-list.scss";
 @import "organisme/single-news.scss";
+@import "organisme/more-info.scss";
 
 @import "template/header.scss";
 @import "template/section.scss";
@@ -31,4 +34,8 @@
 body {
     color: $green;
 }
+
+// * {
+//     outline: 1px solid red;
+// }
 

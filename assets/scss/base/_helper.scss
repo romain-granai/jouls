@@ -9,3 +9,7 @@
 .no-transition {
     transition: none!important;
 }
+
+.pointer-none {
+    pointer-events: none;
+}

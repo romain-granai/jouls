@@ -24,6 +24,10 @@
     }
 }
 
+.header--project + main {
+    // margin-top: -10vh;
+}
+
 .header__back,
 .header__front {
     position: absolute;
@@ -64,6 +68,7 @@
 .header__front {
     width: 100vh;
     right: 0;
+    overflow: hidden;
 }
 
 .header__gallery {
@@ -165,4 +170,5 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: $gutter*2 - $gutter/2;
 }

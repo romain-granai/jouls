@@ -1,19 +1,51 @@
 <header class="header header--project">
     <h1><?php the_title(); ?></h1>
-    <a href="#main" class="scroll-to">
-        <!-- <img src="<?php echo get_template_directory_uri(); ?>/assets/img/arrow-green-south.svg" alt=""> -->
-        
-        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-            viewBox="0 0 7.85 75.19" style="enable-background:new 0 0 7.85 75.19;" xml:space="preserve">
-        <style type="text/css">
-            .st0{fill: currentColor;}
-        </style>
-        <g>
-            <g>
-                <rect x="3.43" y="0" class="st0" width="1" height="61.73"/>
-            </g>
-            <polygon class="st0" points="3.92,61.73 7.56,61.73 5.74,68.46 3.92,75.19 2.11,68.46 0.29,61.73 	"/>
-        </g>
-        </svg>
-    </a>
+    <?php
+        $post_id = get_the_ID();
+        $types = get_the_terms(get_the_ID(), 'type');
+        $categories = get_the_terms(get_the_ID(), 'categorie');
+        $year = get_field('annee');
+        $showPrice = get_field('affiche_prix');
+        $price = get_field('prix');
+    ?>
+    <div class="project-details">
+        <ul class="project-details__list">
+            <?php if (!empty($types) && !is_wp_error($types)): ?>
+            <li class="one-detail">
+                <h2>Type</h2>
+                <ul>
+                    <?php foreach ($types as $type): ?>
+                        <li><?php echo esc_html($type->name); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </li>
+            <?php endif; ?>
+            <?php if (!empty($categories) && !is_wp_error($categories)): ?>
+            <li class="one-detail">
+                <h2>Type</h2>
+                <ul>
+                    <?php foreach ($categories as $categorie): ?>
+                        <li><?php echo esc_html($categorie->name); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </li>
+            <?php endif; ?>
+            <?php if($year):?>
+            <li class="one-detail">
+                <h2>Année</h2>
+                <ul>
+                    <li><?php echo $year; ?></li>
+                </ul>
+            </li>
+            <?php endif; ?>
+            <?php if($showPrice && $price): ?>
+            <li class="one-detail one-detail--price">
+                <h2>Prix</h2>
+                <ul>
+                    <li><?php echo $price; ?></li>
+                </ul>
+            </li>
+            <?php endif; ?>
+        </ul>
+    </div>
 </header>

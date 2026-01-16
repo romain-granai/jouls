@@ -10,14 +10,31 @@
     $images = get_field('gallerie_photo');
 if( $images ): ?>
 <section class="section section--project-gallery">
-    <div class="project-gallery">
-    <?php foreach( $images as $image ): 
+  <div class="swiper project-gallery">
+    <div class="swiper-wrapper">
+      <?php foreach ( $images as $image ) :
         $imageSmaller = $image['sizes']['large'];
-    ?>
-        
-        <img src="<?php echo esc_url($imageSmaller); ?>" alt="<?php echo esc_attr($image['alt']); ?>">
-    <?php endforeach; ?>
+      ?>
+        <div class="swiper-slide">
+          <img src="<?php echo esc_url( $imageSmaller ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>">
+        </div>
+      <?php endforeach; ?>
+      <?php foreach ( $images as $image ) :
+        $imageSmaller = $image['sizes']['large'];
+      ?>
+        <div class="swiper-slide">
+          <img src="<?php echo esc_url( $imageSmaller ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>">
+        </div>
+      <?php endforeach; ?>
     </div>
+
+    <!-- Optional Navigation -->
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+
+    <!-- Optional Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
 </section>
 <?php endif; ?>
 <section class="section section-project-description">

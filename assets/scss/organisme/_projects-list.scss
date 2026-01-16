@@ -105,7 +105,7 @@ $quarter-size: 25%;
 
     > div {
         width: 100%;
-        padding-top: 100%;
+        aspect-ratio: 1;
         position: relative;
         overflow: hidden;
     }
@@ -269,6 +269,22 @@ $quarter-size: 25%;
     }
 }
 
+.item__price {
+    position: absolute;
+    display: block;
+    bottom: 0;
+    left: 0;
+    padding: 1em;
+    background: $green;
+    color: white;
+    transform: translate3d(0, 100%, 0);
+    transition: all .5s cubic-bezier(0.65, 0.05, 0.36, 1);
+
+    .list-grid__item:has(a:hover) & {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
 .title-list {
     list-style-type: none;
     padding: 0;
@@ -279,6 +295,8 @@ $quarter-size: 25%;
     width: 100%;
     height: 100%;
     pointer-events: none;
+    z-index: 50;
+    padding: 1em;
 }
 
 .title-list__item {

@@ -51,4 +51,17 @@ add_shortcode( 'email', 'atelierjouls_crypt_email' );
 // 	wp_add_inline_script('tac', '(tarteaucitron.job = tarteaucitron.job || []).push("recaptchacf7");', 'after');
 // }, 11);
 
-add_theme_support( 'post-thumbnails', array( 'post' ) ); 
+add_filter('upload_mimes', function ($mimes) {
+  $mimes['svg'] = 'image/svg+xml';
+  return $mimes;
+});
+
+add_filter('wp_check_filetype_and_ext', function ($data, $file, $filename, $mimes) {
+  $filetype = wp_check_filetype($filename, $mimes);
+  return [
+    'ext' => $filetype['ext'],
+    'type' => $filetype['type'],
+    'proper_filename' => $data['proper_filename'],
+  ];
+}, 10, 4);
+

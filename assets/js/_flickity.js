@@ -2679,7 +2679,7 @@
       // CommonJS
       module.exports = factory(
         window,
-        require('./flickity'),
+        require('./_flickity'),
         require('unidragger'),
         require('fizzy-ui-utils')
       );
@@ -3073,7 +3073,7 @@
       // CommonJS
       module.exports = factory(
         window,
-        require('./flickity'),
+        require('./_flickity'),
         require('unipointer'),
         require('fizzy-ui-utils')
       );
@@ -3285,7 +3285,7 @@
       // CommonJS
       module.exports = factory(
         window,
-        require('./flickity'),
+        require('./_flickity'),
         require('unipointer'),
         require('fizzy-ui-utils')
       );
@@ -3475,7 +3475,7 @@
       module.exports = factory(
         require('ev-emitter'),
         require('fizzy-ui-utils'),
-        require('./flickity')
+        require('./_flickity')
       );
     } else {
       // browser global
@@ -3665,7 +3665,7 @@
       // CommonJS
       module.exports = factory(
         window,
-        require('./flickity'),
+        require('./_flickity'),
         require('fizzy-ui-utils')
       );
     } else {
@@ -3827,7 +3827,7 @@
       // CommonJS
       module.exports = factory(
         window,
-        require('./flickity'),
+        require('./_flickity'),
         require('fizzy-ui-utils')
       );
     } else {
@@ -3974,7 +3974,7 @@
     } else if ( typeof module == 'object' && module.exports ) {
       // CommonJS
       module.exports = factory(
-        require('./flickity'),
+        require('./_flickity'),
         require('./drag'),
         require('./prev-next-button'),
         require('./page-dots'),

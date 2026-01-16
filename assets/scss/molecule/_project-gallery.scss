@@ -1,24 +1,44 @@
+// .project-gallery {
+//     width: 100%;
+//     height: 50vw;
+//     background-color: $white;
+//     transform-origin: top center;
+//     transform: translate3d(0, 0, 0) scale(.95);
+//     transition: all .75s cubic-bezier(0.22, 0.61, 0.36, 1);
+
+//     &--in-view {
+//         transform: translate3d(0, -10vh, 0) scale(1);
+//     }
+// }
+
+// .project-gallery__img {
+//     width: 100%;
+//     height: 100%;
+//     background-size: cover;
+//     background-position: center;
+//     background-repeat: no-repeat;
+
+// }
+
 .project-gallery {
-    width: 100%;
-    height: 50vw;
-    background-color: $white;
-    transform-origin: top center;
-    transform: translate3d(0, 0, 0) scale(.95);
-    transition: all .75s cubic-bezier(0.22, 0.61, 0.36, 1);
+    height: 75vh;
+    margin-top: -10vh;
+    transform: translate3d(0, 10vh, 0);
+    transition: all 1s cubic-bezier(.19,1,.22,1) .1s;
 
-    &--in-view {
-        transform: translate3d(0, -10vh, 0) scale(1);
+    .swiper-slide {
+        width: auto;
+        max-width: 80%; /* for responsive design */
+        flex: 0 0 auto;
     }
-}
-
-.project-gallery__img {
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    // swiper-wrapper
 
     img {
-        display: none;
+        // display: none;
+        height: 100%;
+    }
+
+    &--in-view {
+        transform: translate3d(0, 0, 0);
     }
 }

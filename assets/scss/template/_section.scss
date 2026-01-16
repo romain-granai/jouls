@@ -7,12 +7,24 @@
 .section-project-description {
     display: flex;
     justify-content: center;
+    font-size: 3vw;
 }
 
 .section-project-description p {
-    font-size: 3vw;
+    font-size: clamp(20px, 1em, 100px);
     text-align: center;
     width: 85%;
+}
+
+.description-wrapper {
+    padding: 2em 0;
+}
+
+.description__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .section-big-cta {
@@ -20,8 +32,8 @@
     justify-content: center;
     background-color: $green;
     color: white;
-    margin-right: -$gutter;
-    margin-left: -$gutter;
+    // margin-right: -$gutter;
+    // margin-left: -$gutter;
     font-size: 4vw;
     text-align: center;
     font-weight: bold;
